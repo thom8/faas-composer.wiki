@@ -12,7 +12,7 @@ Currently the [update manager](https://www.drupal.org/docs/8/core/modules/update
 
 Updates should be able to automatically applied especially for highly critical security issues. It would be nice if the solution provided a way to update core and contrib modules not only for security issues.
 
-
+---
 ## Proposed Solution
 
 This project is at a Proof of concept stage but it could be a solution to all these issues.
@@ -32,10 +32,21 @@ This project creates a set of [FaaS functions](https://github.com/thom8/faas-com
 Example: `curl -d "$(cat composer.json)" http://localhost:8080/function/composer_update -o composer.lock`
 
 
-
+---
 * Changes required for Drupal project
 
-Drupal would need to make modification to the update module to support integration 
+Drupal would need to make modifications to the update module to support integration with a remote composer service. This would replace the current functionality which requires a request to D.O for latest versions of core and modules and compare with the current versions installed. Rather than a request per module the sites composer.json file could be passed to the remote service which in turn runs composer update and returns the resolved lock file which references the updates available.
 
+Updating the lock will not automatically install the updates so a secondary process would be required to "apply" the updates. This would likely mean composer the project would become an optional dependency of the update module. It would be a sub composer project within the drupal codebase with it's own autoloader.
 
+`update.php` would be the method to update all dependencies so it can be engaged before Drupal's own autoloader is included as it might break if the autoloader is modified during the update process.
+
+Both core and contrib updates would be possible with this approach.
+
+---
 * Changes required for Drupal.org
+
+Drupal.org would need to setup a kubernetes cluster to deploy a copy of these functions along with an endpoint which sites can utilise. This would need to be somehow rate limited and possibly require authentication with a valid D.O account. As the cluster is maintained by D.O they can control the size and costs and adjust the limits / queuing as required. Remembering that users still have the alternative of running composer locally as required.
+Costs can be managed directly by the DA as OpenFaaS doesn't work on a pay-per-use model but rather the size an capacity of the cluster.
+
+For testing GCP offer a very generous free tier - https://cloud.google.com/container-engine/pricing which gives you 0 to 5 nodes in a basic cluster.
