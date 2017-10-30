@@ -50,3 +50,10 @@ Drupal.org would need to setup a kubernetes cluster to deploy a copy of these fu
 Costs can be managed directly by the DA as OpenFaaS doesn't work on a pay-per-use model but rather the size an capacity of the cluster.
 
 For testing GCP offer a very generous free tier - https://cloud.google.com/container-engine/pricing which gives you 0 to 5 nodes in a basic cluster.
+
+
+### Next steps
+
+PoC is working nicely however there's a few issues I'd like to address which I've listed in this projects [issue queue](https://github.com/thom8/faas-composer/issues)
+
+If you'd like to help please get in touch!
