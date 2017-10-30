@@ -15,11 +15,11 @@ Updates should be able to automatically applied especially for highly critical s
 ---
 ## Proposed Solution
 
-This project is at a Proof of concept stage but it could be a solution to all these issues.
+This project is at a proof of concept stage but it could be a solution to all these issues.
 
 ### FaaS / Serverless
 
-To explain the progress to this point it's important to understand the concept of FaaS also known a "Serverless". [AWS Lamba](https://aws.amazon.com/lambda) is probably the most well known example. Basically, it's a way to deploy a single function to the cloud, often it will expose an endpoint and allow arguments to be passed in. The cost model for these functions are usually calculated based on the runtime. 
+To explain the progress to this point it's important to understand the concept of [FaaS](https://en.wikipedia.org/wiki/Function_as_a_service) also known "Serverless". [AWS Lamba](https://aws.amazon.com/lambda) is probably the most well known example. Basically, it's a way to deploy a single function to the cloud, often it will expose an endpoint and allow arguments to be passed in. The cost model for these functions are usually calculated based on the runtime. 
 
 The [serverless framework](https://serverless.com/) extends on this concept and allow a standardise method for creating these functions and deploying them to multiple providers.
 
